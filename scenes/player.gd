@@ -27,8 +27,8 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	# TODO: Still doesn't detect diagonals I think
 	var collision := get_last_slide_collision()
 	self._grounded = true if collision else false
 	if collision:
 		self._forward = collision.get_normal().rotated(PI / 2).normalized()
+#		print(collision.get_collider(), " ", collision.get_normal(), " ", self._forward/)
