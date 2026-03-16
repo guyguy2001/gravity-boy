@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://br2ek5a2667pc"]
+
+[ext_resource type="Texture2D" uid="uid://c6luk1d4wd2or" path="res://Assets/Platformer Assets Base/PNG/Items/spikes.png" id="1_3iskp"]
+[ext_resource type="Script" uid="uid://fomr4a2nmkyd" path="res://scenes/spike.gd" id="1_7a7y0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljd5v"]
+size = Vector2(50, 30)
+
+[node name="Spike" type="Area2D" unique_id=1812866722 groups=["trap"]]
+script = ExtResource("1_7a7y0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=667717729]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_ljd5v")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=792358491]
+texture = ExtResource("1_3iskp")

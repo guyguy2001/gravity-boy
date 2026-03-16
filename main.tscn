@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dqlc3e6gh4rjd" path="res://Assets/Platformer Assets Base/PNG/Background/bg.png" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cqauurcgpxxvc" path="res://Assets/Platformer Assets Base/Spritesheet/tiles_sheet.png" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cdg0bn4yyn2iq" path="res://scenes/player.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://br2ek5a2667pc" path="res://scenes/spike.tscn" id="4_1bvp3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("2_h2yge")
@@ -227,3 +228,6 @@ shape = SubResource("RectangleShape2D_272bh")
 position = Vector2(48, 576)
 rotation = -0.7853982
 shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Spike" parent="." unique_id=1812866722 instance=ExtResource("4_1bvp3")]
+position = Vector2(543, 566)

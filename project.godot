@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 
 StepDebugger="*uid://bosxn6qiksnge"
 
+[global_group]
+
+trap=""
+
 [input]
 
 game_jump={
