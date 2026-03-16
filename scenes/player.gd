@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 		down_speed += self.gravity * delta
 	self.velocity = self._forward * self.speed + self._down * down_speed
 	
-	if self._grounded and Input.is_action_just_pressed("game_jump"):
+	if self._grounded and Input.is_action_pressed("game_jump"):
 		self.velocity += -self._down * self.jump_impulse
 
 	move_and_slide()
