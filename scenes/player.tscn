@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cdg0bn4yyn2iq"]
+
+[ext_resource type="Texture2D" uid="uid://ufguhwve1m2r" path="res://Assets/Platformer Assets Base/PNG/Player/p1_stand.png" id="1_g2els"]
+[ext_resource type="Script" uid="uid://b8n1bunldh658" path="res://scenes/player.gd" id="2_qhqgy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 26.0
+height = 92.0
+
+[node name="Player" type="CharacterBody2D" unique_id=920438828]
+script = ExtResource("2_qhqgy")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1991581979]
+texture = ExtResource("1_g2els")
+offset = Vector2(0, -46.515)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1272042338]
+position = Vector2(0, -46)
+shape = SubResource("CapsuleShape2D_g2els")
