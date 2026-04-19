@@ -229,5 +229,25 @@ position = Vector2(48, 576)
 rotation = -0.7853982
 shape = SubResource("RectangleShape2D_272bh")
 
-[node name="Spike" parent="." unique_id=1812866722 instance=ExtResource("4_1bvp3")]
-position = Vector2(543, 566)
+[node name="Spikes" type="Node2D" parent="." unique_id=362928110]
+
+[node name="Spike" parent="Spikes" unique_id=1812866722 instance=ExtResource("4_1bvp3")]
+position = Vector2(572, 567)
+
+[node name="Spike2" parent="Spikes" unique_id=1450060211 instance=ExtResource("4_1bvp3")]
+position = Vector2(645, 567)
+
+[node name="Spike3" parent="Spikes" unique_id=1720737166 instance=ExtResource("4_1bvp3")]
+position = Vector2(710, 567)
+
+[node name="Spike4" parent="Spikes" unique_id=15212476 instance=ExtResource("4_1bvp3")]
+position = Vector2(783, 567)
+
+[node name="Spike5" parent="Spikes" unique_id=1743202455 instance=ExtResource("4_1bvp3")]
+position = Vector2(853, 567)
+
+[node name="Spike6" parent="Spikes" unique_id=1100469083 instance=ExtResource("4_1bvp3")]
+position = Vector2(926, 567)
+
+[node name="Spike7" parent="Spikes" unique_id=1413163851 instance=ExtResource("4_1bvp3")]
+position = Vector2(993, 567)
