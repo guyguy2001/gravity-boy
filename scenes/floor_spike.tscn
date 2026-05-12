@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://uo2ekghcbgpw"]
+
+[ext_resource type="PackedScene" uid="uid://br2ek5a2667pc" path="res://scenes/spike.tscn" id="1_clq5g"]
+
+[node name="FloorSpike" type="Node2D" unique_id=647277413]
+
+[node name="Spike" parent="." unique_id=1812866722 instance=ExtResource("1_clq5g")]
+position = Vector2(0, 35)

@@ -3,7 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dqlc3e6gh4rjd" path="res://Assets/Platformer Assets Base/PNG/Background/bg.png" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cqauurcgpxxvc" path="res://Assets/Platformer Assets Base/Spritesheet/tiles_sheet.png" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cdg0bn4yyn2iq" path="res://scenes/player.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://br2ek5a2667pc" path="res://scenes/spike.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://uo2ekghcbgpw" path="res://scenes/floor_spike.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cnd4ct7cyik2m" path="res://scenes/left_wall_spike.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://c6a12ik5lotmw" path="res://scenes/roof_spike.tscn" id="5_kek77"]
+[ext_resource type="PackedScene" uid="uid://dop0es1rtlisy" path="res://scenes/right_wall_spike.tscn" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bqucrwrnqbc7f" path="res://scenes/spike_manager.tscn" id="8_5vw27"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("2_h2yge")
@@ -153,9 +157,17 @@ texture_region_size = Vector2i(70, 70)
 0:12/0 = 0
 1:12/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_272bh"]
+resource_name = "spikes"
+scenes/1/scene = ExtResource("3_lquwl")
+scenes/2/scene = ExtResource("4_5vw27")
+scenes/3/scene = ExtResource("5_kek77")
+scenes/4/scene = ExtResource("6_4c57u")
+
 [sub_resource type="TileSet" id="TileSet_lquwl"]
 tile_size = Vector2i(70, 70)
 sources/0 = SubResource("TileSetAtlasSource_1bvp3")
+sources/1 = SubResource("TileSetScenesCollectionSource_272bh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(1148, 66)
@@ -173,6 +185,7 @@ size = Vector2(33, 680)
 size = Vector2(33, 149)
 
 [node name="Node2D" type="Node2D" unique_id=907549046]
+position = Vector2(0, -1)
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=1977277266]
 position = Vector2(575, 324)
@@ -182,6 +195,11 @@ texture = ExtResource("1_0xm2m")
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=692277585]
 position = Vector2(48, -28)
 tile_map_data = PackedByteArray("AAAOAAgAAAAKAAgAAGACAAkAAAALAAgAAAADAAkAAAALAAgAAAAEAAkAAAALAAgAAAAFAAkAAAALAAgAAAAGAAkAAAALAAgAAAAHAAkAAAALAAgAAAAIAAkAAAALAAgAAAAJAAkAAAALAAgAAAAKAAkAAAALAAgAAAALAAkAAAALAAgAAAAMAAkAAAALAAgAAAANAAkAAAALAAgAAAAPAAcAAAALAAgAAGAPAAYAAAALAAgAAGAPAAUAAAALAAgAAGAPAAQAAAALAAgAAGAPAAMAAAALAAgAAGAPAAIAAAALAAgAAGAPAAEAAAALAAcAAAACAAAAAAALAAgAADADAAAAAAALAAgAADAEAAAAAAALAAgAADAFAAAAAAALAAgAADAGAAAAAAALAAgAADAHAAAAAAALAAgAADAIAAAAAAALAAgAADAJAAAAAAALAAgAADAKAAAAAAALAAgAADALAAAAAAALAAgAADAMAAAAAAALAAgAADANAAAAAAALAAgAADAOAAEAAAAKAAgAADAOAAAAAAALAAcAAAAPAAAAAAALAAcAAAAPAAgAAAALAAcAAAAPAAkAAAALAAcAAAAOAAkAAAALAAcAAAAQAAkAAAALAAcAAAAQAAgAAAALAAcAAAAQAAcAAAALAAcAAAAQAAYAAAALAAcAAAAQAAUAAAALAAcAAAAQAAQAAAALAAcAAAAQAAAAAAALAAcAAAAQAAEAAAALAAcAAAAQAAIAAAALAAcAAAAQAAMAAAALAAcAAAAAAAAAAAALAAcAAAAAAAEAAAAKAAgAAFAAAAgAAAAKAAgAAAAAAAkAAAALAAcAAAD//wAAAAALAAcAAAD//wEAAAALAAcAAAD//wIAAAALAAgAAFD//wMAAAALAAgAAFD//wQAAAALAAgAAFD//wUAAAALAAgAAFD//wYAAAALAAgAAFD//wcAAAALAAgAAFD//wgAAAALAAcAAAD//wkAAAALAAcAAAABAAkAAAALAAgAAAABAAAAAAALAAgAADA=")
+tile_set = SubResource("TileSet_lquwl")
+
+[node name="Spikes" type="TileMapLayer" parent="." unique_id=1601211374]
+position = Vector2(48, -28)
+tile_map_data = PackedByteArray("AAAOAAgAAAAKAAgAAGACAAkAAAALAAgAAAADAAkAAAALAAgAAAAEAAkAAAALAAgAAAAFAAkAAAALAAgAAAAGAAkAAAALAAgAAAAHAAkAAAALAAgAAAAIAAkAAAALAAgAAAAJAAkAAAALAAgAAAAKAAkAAAALAAgAAAALAAkAAAALAAgAAAAMAAkAAAALAAgAAAANAAkAAAALAAgAAAAPAAcAAAALAAgAAGAPAAYAAAALAAgAAGAPAAUAAAALAAgAAGAPAAQAAAALAAgAAGAPAAMAAAALAAgAAGAPAAIAAAALAAgAAGAPAAEAAAALAAcAAAACAAAAAAALAAgAADADAAAAAAALAAgAADAEAAAAAAALAAgAADAFAAAAAAALAAgAADAGAAAAAAALAAgAADAHAAAAAAALAAgAADAIAAAAAAALAAgAADAJAAAAAAALAAgAADAKAAAAAAALAAgAADALAAAAAAALAAgAADAMAAAAAAALAAgAADANAAAAAAALAAgAADAOAAEAAAAKAAgAADAOAAAAAAALAAcAAAAPAAAAAAALAAcAAAAPAAgAAAALAAcAAAAPAAkAAAALAAcAAAAOAAkAAAALAAcAAAAQAAkAAAALAAcAAAAQAAgAAAALAAcAAAAQAAcAAAALAAcAAAAQAAYAAAALAAcAAAAQAAUAAAALAAcAAAAQAAQAAAALAAcAAAAQAAAAAAALAAcAAAAQAAEAAAALAAcAAAAQAAIAAAALAAcAAAAQAAMAAAALAAcAAAAAAAAAAAALAAcAAAAAAAEAAAAKAAgAAFAAAAgAAAAKAAgAAAAAAAkAAAALAAcAAAD//wAAAAALAAcAAAD//wEAAAALAAcAAAD//wIAAAALAAgAAFD//wMAAAALAAgAAFD//wQAAAALAAgAAFD//wUAAAALAAgAAFD//wYAAAALAAgAAFD//wcAAAALAAgAAFD//wgAAAALAAcAAAD//wkAAAALAAcAAAABAAkAAAALAAgAAAABAAAAAAALAAgAADAHAAgAAQAAAAAAAQAAAAcAAQAAAAAAAgAAAAYAAQAAAAAAAgAAAAUAAQAAAAAAAgAAAAQAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAAIAAQAAAAAAAgABAAgAAQAAAAAAAQACAAgAAQAAAAAAAQADAAgAAQAAAAAAAQAEAAgAAQAAAAAAAQAFAAgAAQAAAAAAAQAGAAgAAQAAAAAAAQAIAAgAAQAAAAAAAQAJAAgAAQAAAAAAAQAKAAgAAQAAAAAAAQALAAgAAQAAAAAAAQAMAAgAAQAAAAAAAQANAAgAAQAAAAAAAQABAAEAAQAAAAAAAwACAAEAAQAAAAAAAwADAAEAAQAAAAAAAwAEAAEAAQAAAAAAAwAFAAEAAQAAAAAAAwAGAAEAAQAAAAAAAwAHAAEAAQAAAAAAAwAJAAEAAQAAAAAAAwAKAAEAAQAAAAAAAwALAAEAAQAAAAAAAwAMAAEAAQAAAAAAAwANAAEAAQAAAAAAAwAIAAEAAQAAAAAAAwAOAAcAAQAAAAAABAAOAAYAAQAAAAAABAAOAAUAAQAAAAAABAAOAAQAAQAAAAAABAAOAAMAAQAAAAAABAAOAAIAAQAAAAAABAA=")
 tile_set = SubResource("TileSet_lquwl")
 
 [node name="Player" parent="." unique_id=1991581979 instance=ExtResource("3_h2yge")]
@@ -229,25 +247,4 @@ position = Vector2(48, 576)
 rotation = -0.7853982
 shape = SubResource("RectangleShape2D_272bh")
 
-[node name="Spikes" type="Node2D" parent="." unique_id=362928110]
-
-[node name="Spike" parent="Spikes" unique_id=1812866722 instance=ExtResource("4_1bvp3")]
-position = Vector2(572, 567)
-
-[node name="Spike2" parent="Spikes" unique_id=1450060211 instance=ExtResource("4_1bvp3")]
-position = Vector2(645, 567)
-
-[node name="Spike3" parent="Spikes" unique_id=1720737166 instance=ExtResource("4_1bvp3")]
-position = Vector2(710, 567)
-
-[node name="Spike4" parent="Spikes" unique_id=15212476 instance=ExtResource("4_1bvp3")]
-position = Vector2(783, 567)
-
-[node name="Spike5" parent="Spikes" unique_id=1743202455 instance=ExtResource("4_1bvp3")]
-position = Vector2(853, 567)
-
-[node name="Spike6" parent="Spikes" unique_id=1100469083 instance=ExtResource("4_1bvp3")]
-position = Vector2(926, 567)
-
-[node name="Spike7" parent="Spikes" unique_id=1413163851 instance=ExtResource("4_1bvp3")]
-position = Vector2(993, 567)
+[node name="SpikeManager" parent="." unique_id=1886103647 instance=ExtResource("8_5vw27")]

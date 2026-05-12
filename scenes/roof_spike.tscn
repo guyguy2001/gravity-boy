@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c6a12ik5lotmw"]
+
+[ext_resource type="PackedScene" uid="uid://br2ek5a2667pc" path="res://scenes/spike.tscn" id="1_65c8u"]
+
+[node name="FloorSpike" type="Node2D" unique_id=647277413]
+
+[node name="Spike" parent="." unique_id=1812866722 instance=ExtResource("1_65c8u")]
+position = Vector2(0, -35)
+rotation = 3.1415927

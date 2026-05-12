@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bqucrwrnqbc7f"]
+
+[ext_resource type="Script" uid="uid://g21l3t6ubuda" path="res://scenes/spike_manager.gd" id="1_xhahf"]
+
+[node name="SpikeManager" type="Node" unique_id=1886103647]
+script = ExtResource("1_xhahf")
+
+[node name="Timer" type="Timer" parent="." unique_id=1170602717]
+autostart = true
