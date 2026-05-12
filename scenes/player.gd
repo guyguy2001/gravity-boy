@@ -5,6 +5,7 @@ class_name Player
 enum State {
 	WALKING,
 	BEAM,
+	DRILL
 }
 
 @export var speed: float = 50
@@ -33,9 +34,13 @@ func _physics_process(delta: float) -> void:
 		self._grounded = false
 
 	if Input.is_action_just_pressed("game_gravity_beam"):
-		self._forward_to_down_angle *= -1
-		self._state = State.BEAM
+		self._state = State.DRILL
 		self._grounded = false
+
+	# if Input.is_action_just_pressed("game_gravity_beam"):
+	# 	self._forward_to_down_angle *= -1
+	# 	self._state = State.BEAM
+	# 	self._grounded = false
 
 
 	if self._state == State.WALKING:
@@ -47,10 +52,17 @@ func _physics_process(delta: float) -> void:
 		
 		if self._grounded and Input.is_action_just_pressed("game_jump"):
 			self.velocity += -self._down * self.jump_impulse
+
 	elif self._state == State.BEAM:
 		if self._grounded:
 			self._state = State.WALKING
 		self.velocity = -self._down * self.beam_speed
+
+	elif self._state == State.DRILL:
+		self.velocity = self._down * self.beam_speed
+		if self._grounded:
+			self._state = State.WALKING
+			self.velocity *= -1
 
 	else:
 		push_error(":(")
