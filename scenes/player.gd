@@ -2,15 +2,22 @@ extends CharacterBody2D
 
 class_name Player
 
+enum State {
+	WALKING,
+	BEAM,
+}
+
 @export var speed: float = 50
 @export var gravity: float = 50
 @export var jump_impulse: float = 100000
+@export var beam_speed: float = 900
 @export var _forward: Vector2 = Vector2.RIGHT
 @export var _down: Vector2:
 	get():
 		return self._forward.rotated(self._forward_to_down_angle)
 @export var _grounded: bool = false
 @export var _forward_to_down_angle: float = PI / 2
+@export var _state: State = State.WALKING
 
 
 @onready var sprite: Sprite2D = $Sprite
@@ -21,18 +28,34 @@ class_name Player
 
 	
 func _physics_process(delta: float) -> void:
-	if self._grounded and Input.is_action_pressed("game_gravity_flip"):
+	if self._grounded and Input.is_action_just_pressed("game_gravity_flip"):
 		self._forward_to_down_angle *= -1
 		self._grounded = false
 
-	var down_speed := 0.
-	if not self._grounded:
-		down_speed = self.velocity.dot(self._down)
-		down_speed += self.gravity * delta
-	self.velocity = self._forward * self.speed + self._down * down_speed
-	
-	if self._grounded and Input.is_action_pressed("game_jump"):
-		self.velocity += -self._down * self.jump_impulse
+	if Input.is_action_just_pressed("game_gravity_beam"):
+		self._forward_to_down_angle *= -1
+		self._state = State.BEAM
+		self._grounded = false
+
+
+	if self._state == State.WALKING:
+		var down_speed := 0.
+		if not self._grounded:
+			down_speed = self.velocity.dot(self._down)
+			down_speed += self.gravity * delta
+		self.velocity = self._forward * self.speed + self._down * down_speed
+		
+		if self._grounded and Input.is_action_just_pressed("game_jump"):
+			self.velocity += -self._down * self.jump_impulse
+	elif self._state == State.BEAM:
+		if self._grounded:
+			self._state = State.WALKING
+		self.velocity = -self._down * self.beam_speed
+
+	else:
+		push_error(":(")
+		
+
 
 	move_and_slide()
 	
