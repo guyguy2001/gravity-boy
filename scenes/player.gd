@@ -79,3 +79,12 @@ func _physics_process(delta: float) -> void:
 
 	self.sprite.rotation = self._forward.angle()
 	self.sprite.scale.y = abs(self.sprite.scale.y) * sign(self._forward_to_down_angle)
+
+	
+	queue_redraw()
+
+
+func _draw() -> void:
+	draw_line(Vector2.ZERO, self._down * 50, Color.GREEN, 2.0)
+	var gizmo_length: float = .25;
+	draw_line(Vector2.ZERO, velocity * gizmo_length, Color.BLUE, 2.0)
