@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 class_name Player
 
+signal state_changed(old_state: State, new_state: State)
+
 enum State {
 	WALKING,
 	BEAM,
@@ -18,14 +20,18 @@ enum State {
 		return self._forward.rotated(self._forward_to_down_angle)
 @export var _grounded: bool = false
 @export var _forward_to_down_angle: float = PI / 2
-@export var _state: State = State.WALKING
+@export var _state: State = State.WALKING:
+	set(value):
+		if _state != value:
+			var old_state := _state
+			_state = value
+			state_changed.emit(old_state, value)
 
 
 @onready var sprite: Sprite2D = $Sprite
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-# func _process(delta: float) -> void:
-# 	pass
+func _ready() -> void:
+	add_to_group("player")
 
 	
 func _physics_process(delta: float) -> void:
