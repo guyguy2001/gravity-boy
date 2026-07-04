@@ -7,6 +7,7 @@
 radius = 26.0
 
 [node name="Player" type="CharacterBody2D" unique_id=920438828 groups=["player"]]
+rotation = 0.0017957389
 script = ExtResource("2_qhqgy")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1991581979]

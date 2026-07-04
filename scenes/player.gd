@@ -12,7 +12,7 @@ enum State {
 
 @export var speed: float = 300
 @export var gravity: float = 2000
-@export var jump_impulse: float = 100000
+@export var jump_impulse: float = 200000
 @export var beam_speed: float = 900
 @export var drill_starting_speed: float = 450
 @export var drill_gravity: float = 4000
@@ -109,3 +109,4 @@ func _draw() -> void:
 	draw_line(Vector2.ZERO, self._down * 50, Color.GREEN, 2.0)
 	var gizmo_length: float = .25;
 	draw_line(Vector2.ZERO, velocity * gizmo_length, Color.BLUE, 2.0)
+	draw_circle(Vector2.ZERO, 200, Color.BLUE, false)

@@ -1,17 +1,17 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://c7qlm0mcndl75"]
 
-[ext_resource type="Texture2D" path="res://Assets/Platformer Assets Base/PNG/Background/bg.png" id="1_0xm2m"]
-[ext_resource type="Texture2D" path="res://Assets/Platformer Assets Base/Spritesheet/tiles_sheet.png" id="2_h2yge"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" path="res://scenes/floor_spike.tscn" id="3_lquwl"]
-[ext_resource type="PackedScene" path="res://scenes/left_wall_spike.tscn" id="4_5vw27"]
-[ext_resource type="PackedScene" path="res://scenes/roof_spike.tscn" id="5_kek77"]
-[ext_resource type="PackedScene" path="res://scenes/right_wall_spike.tscn" id="6_4c57u"]
-[ext_resource type="PackedScene" path="res://scenes/spike_manager.tscn" id="8_5vw27"]
-[ext_resource type="Script" path="res://scenes/player.gd" id="8_dg77c"]
-[ext_resource type="Script" path="res://scenes/spike_manager.gd" id="10_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://dqlc3e6gh4rjd" path="res://Assets/Platformer Assets Base/PNG/Background/bg.png" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cqauurcgpxxvc" path="res://Assets/Platformer Assets Base/Spritesheet/tiles_sheet.png" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cdg0bn4yyn2iq" path="res://scenes/player.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://uo2ekghcbgpw" path="res://scenes/floor_spike.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cnd4ct7cyik2m" path="res://scenes/left_wall_spike.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://c6a12ik5lotmw" path="res://scenes/roof_spike.tscn" id="5_kek77"]
+[ext_resource type="PackedScene" uid="uid://dop0es1rtlisy" path="res://scenes/right_wall_spike.tscn" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bqucrwrnqbc7f" path="res://scenes/spike_manager.tscn" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cd8i73pyjxvyb" path="res://carrot_spawner.gd" id="9_dg77c"]
+[ext_resource type="PackedScene" uid="uid://csk2b7k5mravy" path="res://scenes/carrot.tscn" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://dgil4kxoi1otx" path="res://scenes/ui/hud.gd" id="11_efxa6"]
 [ext_resource type="PackedScene" path="res://scenes/player_debug_overlay.tscn" id="11_w48qg"]
-[ext_resource type="Script" path="res://scenes/player_debug_overlay.gd" id="12_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("2_h2yge")
@@ -188,6 +188,18 @@ size = Vector2(33, 680)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
 size = Vector2(33, 149)
 
+[sub_resource type="Curve2D" id="Curve2D_ycdy4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 151, 123, 0, 0, 0, 0, 168, 523, 0, 0, 0, 0, 1001, 533, 0, 0, 0, 0, 995, 119, 0, 0, 0, 0, 151, 123)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_w48qg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 220, 158, 0, 0, 0, 0, 220, 477, 0, 0, 0, 0, 969, 474, 0, 0, 0, 0, 968, 159, 0, 0, 0, 0, 220, 158)
+}
+point_count = 5
+
 [node name="Node2D" type="Node2D" unique_id=907549046]
 position = Vector2(0, -1)
 
@@ -206,11 +218,8 @@ position = Vector2(48, -28)
 tile_map_data = PackedByteArray("AAAOAAgAAAAKAAgAAGACAAkAAAALAAgAAAADAAkAAAALAAgAAAAEAAkAAAALAAgAAAAFAAkAAAALAAgAAAAGAAkAAAALAAgAAAAHAAkAAAALAAgAAAAIAAkAAAALAAgAAAAJAAkAAAALAAgAAAAKAAkAAAALAAgAAAALAAkAAAALAAgAAAAMAAkAAAALAAgAAAANAAkAAAALAAgAAAAPAAcAAAALAAgAAGAPAAYAAAALAAgAAGAPAAUAAAALAAgAAGAPAAQAAAALAAgAAGAPAAMAAAALAAgAAGAPAAIAAAALAAgAAGAPAAEAAAALAAcAAAACAAAAAAALAAgAADADAAAAAAALAAgAADAEAAAAAAALAAgAADAFAAAAAAALAAgAADAGAAAAAAALAAgAADAHAAAAAAALAAgAADAIAAAAAAALAAgAADAJAAAAAAALAAgAADAKAAAAAAALAAgAADALAAAAAAALAAgAADAMAAAAAAALAAgAADANAAAAAAALAAgAADAOAAEAAAAKAAgAADAOAAAAAAALAAcAAAAPAAAAAAALAAcAAAAPAAgAAAALAAcAAAAPAAkAAAALAAcAAAAOAAkAAAALAAcAAAAQAAkAAAALAAcAAAAQAAgAAAALAAcAAAAQAAcAAAALAAcAAAAQAAYAAAALAAcAAAAQAAUAAAALAAcAAAAQAAQAAAALAAcAAAAQAAAAAAALAAcAAAAQAAEAAAALAAcAAAAQAAIAAAALAAcAAAAQAAMAAAALAAcAAAAAAAAAAAALAAcAAAAAAAEAAAAKAAgAAFAAAAgAAAAKAAgAAAAAAAkAAAALAAcAAAD//wAAAAALAAcAAAD//wEAAAALAAcAAAD//wIAAAALAAgAAFD//wMAAAALAAgAAFD//wQAAAALAAgAAFD//wUAAAALAAgAAFD//wYAAAALAAgAAFD//wcAAAALAAgAAFD//wgAAAALAAcAAAD//wkAAAALAAcAAAABAAkAAAALAAgAAAABAAAAAAALAAgAADAHAAgAAQAAAAAAAQAAAAcAAQAAAAAAAgAAAAYAAQAAAAAAAgAAAAUAAQAAAAAAAgAAAAQAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAAIAAQAAAAAAAgABAAgAAQAAAAAAAQACAAgAAQAAAAAAAQADAAgAAQAAAAAAAQAEAAgAAQAAAAAAAQAFAAgAAQAAAAAAAQAGAAgAAQAAAAAAAQAIAAgAAQAAAAAAAQAJAAgAAQAAAAAAAQAKAAgAAQAAAAAAAQALAAgAAQAAAAAAAQAMAAgAAQAAAAAAAQANAAgAAQAAAAAAAQABAAEAAQAAAAAAAwACAAEAAQAAAAAAAwADAAEAAQAAAAAAAwAEAAEAAQAAAAAAAwAFAAEAAQAAAAAAAwAGAAEAAQAAAAAAAwAHAAEAAQAAAAAAAwAJAAEAAQAAAAAAAwAKAAEAAQAAAAAAAwALAAEAAQAAAAAAAwAMAAEAAQAAAAAAAwANAAEAAQAAAAAAAwAIAAEAAQAAAAAAAwAOAAcAAQAAAAAABAAOAAYAAQAAAAAABAAOAAUAAQAAAAAABAAOAAQAAQAAAAAABAAOAAMAAQAAAAAABAAOAAIAAQAAAAAABAA=")
 tile_set = SubResource("TileSet_lquwl")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1991581979 instance=ExtResource("3_h2yge")]
+[node name="Player" parent="." unique_id=1991581979 instance=ExtResource("3_h2yge")]
 position = Vector2(584, 349)
-script = ExtResource("8_dg77c")
-speed = 300.0
-gravity = 2000.0
 jump_impulse = 600.0
 _down = Vector2(-4.371139e-08, 1)
 
@@ -253,8 +262,42 @@ position = Vector2(48, 576)
 rotation = -0.7853982
 shape = SubResource("RectangleShape2D_272bh")
 
-[node name="SpikeManager" type="Node" parent="." unique_id=1886103647 instance=ExtResource("8_5vw27")]
-script = ExtResource("10_ycdy4")
+[node name="SpikeManager" parent="." unique_id=1886103647 instance=ExtResource("8_5vw27")]
 
-[node name="PlayerDebugOverlay" type="CanvasLayer" parent="." unique_id=800364326 instance=ExtResource("11_w48qg")]
-script = ExtResource("12_vivmo")
+[node name="CarrotManager" type="Node" parent="." unique_id=1670634585 node_paths=PackedStringArray("spawn_paths")]
+script = ExtResource("9_dg77c")
+spawn_paths = [NodePath("../Path2D"), NodePath("../Path2D2")]
+carrot_thing = ExtResource("10_4c57u")
+
+[node name="PlayerDebugOverlay" parent="." unique_id=800364326 instance=ExtResource("11_w48qg")]
+
+[node name="Carrot" parent="." unique_id=635460763 instance=ExtResource("10_4c57u")]
+position = Vector2(737, 519)
+rotation = 0.07174661
+
+[node name="HUD" type="Control" parent="." unique_id=1340368762]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_efxa6")
+
+[node name="Panel" type="Panel" parent="HUD" unique_id=1544433877]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 9.0
+offset_right = 516.0
+offset_bottom = 35.0
+
+[node name="Score" type="Label" parent="HUD/Panel" unique_id=1167166485]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 23.0
+text = "score: 0"
+
+[node name="Path2D" type="Path2D" parent="." unique_id=458350647]
+curve = SubResource("Curve2D_ycdy4")
+
+[node name="Path2D2" type="Path2D" parent="." unique_id=236528018]
+curve = SubResource("Curve2D_w48qg")

@@ -1,3 +1,8 @@
+@warning_ignore("unsafe_call_argument")
+@warning_ignore("unsafe_cast")
+@warning_ignore("unsafe_method_access")
+@warning_ignore("unsafe_property_access")
+@warning_ignore("unsafe_void_return")
 extends CanvasLayer
 
 class_name PlayerDebugOverlay

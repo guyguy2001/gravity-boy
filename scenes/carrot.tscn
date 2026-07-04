@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://csk2b7k5mravy"]
+
+[ext_resource type="Script" uid="uid://crcul4tcgf7r2" path="res://scenes/carrot.gd" id="1_elckd"]
+[ext_resource type="Texture2D" uid="uid://qfhj8r0wixw8" path="res://Assets/Jumper Pack/PNG/Items/carrot.png" id="2_mb1r7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x0dx6"]
+radius = 45.39824
+
+[node name="Carrot" type="Area2D" unique_id=635460763]
+script = ExtResource("1_elckd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=716955606]
+shape = SubResource("CircleShape2D_x0dx6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1048000939]
+texture = ExtResource("2_mb1r7")

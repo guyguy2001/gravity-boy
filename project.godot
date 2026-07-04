@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 StepDebugger="*uid://bosxn6qiksnge"
 DebugActions="*uid://btisexglup2gm"
+GameState="*uid://dgcpxxxdffmfg"
 
 [debug]
 
